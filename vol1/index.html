@@ -203,22 +203,25 @@ section{position:relative;z-index:2;}
 .profbox canvas{display:block;height:300px;touch-action:pan-x pan-y;}
 .secnote{margin:14px 0 0;font-family:var(--font-mono);font-size:13px;color:var(--label);letter-spacing:.06em;}
 </style>
+<link rel="stylesheet" href="../assets/stage-navigation.css">
 </head>
 <body>
+<a class="stage-skip" href="#stage-content">본문으로 건너뛰기</a>
 
 
 <header class="mast">
   <div class="wrap">
     <span class="mark"><i aria-hidden="true"></i>FJTS · VOL.1</span>
-    <a class="back" href="../">← 전체 회차</a>
+    <nav class="stage-mast-links" aria-label="회차 탐색"><a class="back" href="#stage-index">목차</a><a class="back" href="../">← 전체 회차</a></nav>
   </div>
 </header>
 
+<main id="stage-content" tabindex="-1">
 <div class="hero">
   <div class="wrap">
     <div class="kicker">VOL.01 · 2026.05.30 · From Jiri To Seorak</div>
     <h1>중산리 → 여원재</h1>
-    <p class="lede">지리산 천왕봉을 넘는 프로젝트의 첫 스테이지 · 야간 스타트 20시간 종주</p>
+    <p class="lede">천왕봉을 넘는 첫 구간. 새벽 출발, 약 20시간 종주 계획</p>
 
     <div class="cmpbox">
       <div class="cmp-hd">
@@ -246,15 +249,29 @@ section{position:relative;z-index:2;}
   </div>
 </div>
 
-<!-- BRIEFING -->
-<section class="blk">
+<nav class="stage-index" id="stage-index" tabindex="-1" aria-labelledby="stage-index-label">
   <div class="wrap">
-    <div class="lbl">Briefing</div>
-    <h2>낙오 없는 전원 완주, 그 하나의 목표</h2>
+    <div class="lbl" id="stage-index-label">목차</div>
+    <ul role="list">
+      <li><a href="#briefing">개요</a></li>
+      <li><a href="#route">지도</a></li>
+      <li><a href="#profile">고도</a></li>
+      <li><a href="#timetable">시간표</a></li>
+      <li><a href="#supply">보급</a></li>
+      <li><a href="#notes">회고</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- BRIEFING -->
+<section class="blk" id="briefing" tabindex="-1" aria-labelledby="briefing-label">
+  <div class="wrap">
+    <div class="lbl" id="briefing-label">Briefing</div>
+    <h2>첫 구간의 목표는 전원 완주</h2>
     <div class="brief">
       <div>
-        <p class="p1">프로젝트의 첫 걸음. 새벽 세 시 중산리에서 천왕봉으로 수직 상승한 뒤, 지리산 주능선 전체를 서쪽으로 관통한다.</p>
-        <p>성삼재에서 하루의 전반전을 끝내고, 서북능선의 만복대와 정령치를 지나 자정 무렵 여원재에 닿는다. 첫 회차의 기준은 기록이 아니라 완주, 속도가 아니라 안전이다.</p>
+        <p class="p1">새벽 세 시 중산리에서 출발한다. 가파른 오르막을 올라 천왕봉에 닿고, 지리산 주능선을 타고 서쪽으로 간다.</p>
+        <p>성삼재에서 전반을 마치고 서북능선의 만복대와 정령치를 지난다. 계획상 여원재 도착은 자정 무렵이다. 첫 회차는 전원이 안전하게 완주하는 게 목표다.</p>
         <div class="crew">
           <div class="ct">Crew · 13명</div>
           <div class="cl"><b>김형돈</b> <span class="ld">LEAD</span> <span class="sep">·</span> <b>정의민</b> <span class="ld">부</span> <span class="sep">·</span> <b>김주현</b> <span class="ld">부</span> <span class="sep">·</span> 김대원 <span class="sep">·</span> 최강호 <span class="sep">·</span> 이의재 <span class="sep">·</span> 김정효 <span class="sep">·</span> 성기연 <span class="sep">·</span> 김경호 <span class="sep">·</span> 김재면 <span class="sep">·</span> 박재수 <span class="sep">·</span> 이주영 <span class="sep">·</span> 전성현</div>
@@ -273,9 +290,9 @@ section{position:relative;z-index:2;}
 </section>
 
 <!-- ROUTE -->
-<section class="blk">
+<section class="blk" id="route" tabindex="-1" aria-labelledby="route-label">
   <div class="wrap">
-    <div class="lbl">Route · 경로</div>
+    <div class="lbl" id="route-label">Route · 경로</div>
     <h2>지리산 주능선을 서쪽으로 관통</h2>
     <p class="note">중산리에서 천왕봉으로 오른 뒤 성삼재까지 주능선, 이후 서북능선으로 여원재까지. GPX 실측 트랙.</p>
     <div class="cvbox"><canvas id="map-canvas"></canvas><div class="cvtag">N &uarr; · 52.8 KM</div></div>
@@ -289,9 +306,9 @@ section{position:relative;z-index:2;}
 </section>
 
 <!-- PROFILE -->
-<section class="blk">
+<section class="blk" id="profile" tabindex="-1" aria-labelledby="profile-label">
   <div class="wrap">
-    <div class="lbl">Profile · 고도</div>
+    <div class="lbl" id="profile-label">Profile · 고도</div>
     <h2>천왕봉까지 수직 상승, 이후 완만한 서진</h2>
     <p class="secnote">GPX 실측 · 누적상승 ▲4,437m · 최고점 천왕봉 1,915m</p>
     <div class="profbox"><canvas id="prof-canvas"></canvas></div>
@@ -300,9 +317,9 @@ section{position:relative;z-index:2;}
 </section>
 
 <!-- THE DAY -->
-<section class="blk">
+<section class="blk" id="timetable" tabindex="-1" aria-labelledby="timetable-label">
   <div class="wrap">
-    <div class="lbl">The Day · 운행 기록</div>
+    <div class="lbl" id="timetable-label">The Day · 운행 기록</div>
     <h2>03:00 중산리 → 21:38 여원재</h2>
     <p class="note">계획 시각과 가민 실측 통과시각을 함께 표기했다. 주요 체크포인트 기준 발췌.</p>
     <div class="tt-wrap">
@@ -325,11 +342,11 @@ section{position:relative;z-index:2;}
 </section>
 
 <!-- SUPPLY -->
-<section class="blk">
+<section class="blk" id="supply" tabindex="-1" aria-labelledby="supply-label">
   <div class="wrap">
-    <div class="lbl">Supply · 보급</div>
+    <div class="lbl" id="supply-label">Supply · 보급</div>
     <h2>대피소와 샘터로 잇는 능선</h2>
-    <p class="note">지리산은 대피소·샘이 촘촘하다. 매점·샘터 위치를 미리 확인해 물을 완충한다.</p>
+    <p class="note">지리산 능선에는 대피소와 샘이 곳곳에 있다. 매점과 샘터 위치를 미리 확인하고 물을 가득 채운다.</p>
     <div class="sgrid">
       <div>
         <div class="srow"><span class="w">장터목 <small>7.1</small></span><span class="d">쉐이크 조식</span></div>
@@ -352,9 +369,9 @@ section{position:relative;z-index:2;}
 </section>
 
 <!-- NOTES -->
-<section class="blk blk-last">
+<section class="blk blk-last" id="notes" tabindex="-1" aria-labelledby="notes-label">
   <div class="wrap">
-    <div class="lbl">Notes · 회고</div>
+    <div class="lbl" id="notes-label">Notes · 회고</div>
     <h2>1회차를 다녀온 대원들이 남긴 회고</h2>
     <div class="notes">
       <div class="ntheme">
@@ -389,12 +406,14 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
+</main>
+
 <footer class="close">
   <div class="wrap">
-    <div class="pn">
+    <nav class="pn" aria-label="이전·다음 회차">
       <span>VOL.1 중산리 → 여원재</span>
-      <a href="../vol2/">VOL.2 여원재 → 무룡고개 →</a>
-    </div>
+      <a rel="next" href="../vol2/">VOL.2 여원재 → 무룡고개 →</a>
+    </nav>
     <div class="meta">Thunderbird Running Club · FJTS VOL.1 · 2026.05.30 · 중산리 → 여원재 57.0KM ▲4,437M</div>
   </div>
 </footer>

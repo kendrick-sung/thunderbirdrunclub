@@ -7,9 +7,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
-:root{--neon:#A1D06C;--dark:#0a0a0a;--card:#141414;--border:#222;--text:#f0f0f0;--muted:#666;--dim:#2a2a2a;}
+:root{--neon:#A1D06C;--dark:#0a0a0a;--card:#141414;--border:#222;--text:#f0f0f0;--muted:#a5a5a5;--dim:#2a2a2a;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-serif;line-height:1.6;}
+.stage-back{display:inline-flex;align-items:center;min-height:44px;color:var(--neon);font-size:14px;text-underline-offset:4px;}
 .page{max-width:960px;margin:0 auto;padding:48px 24px 80px;}
 
 .hero{border-bottom:1px solid var(--border);padding-bottom:40px;margin-bottom:48px;}
@@ -84,16 +85,23 @@ body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-se
 .tag{font-size:10px;padding:3px 8px;border-radius:4px;border:1px solid var(--border);color:var(--muted);}
 .tag.hot{border-color:rgba(161,208,108,.35);color:#8cb85a;background:rgba(161,208,108,.05);}
 .tag.warn{border-color:rgba(245,158,11,.3);color:#d4a017;background:rgba(245,158,11,.05);}
+@media(max-width:500px){
+  .stats-row{display:grid;grid-template-columns:1fr 1fr;}
+  .stat{padding:12px 16px;}
+  .stat:nth-child(2){border-right:0;}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--border);}
+}
 </style>
 </head>
 <body>
-<div class="page">
+<main class="page">
+<a class="stage-back" href="../vol1/">← 1회차 운행 기록</a>
 
 <!-- HERO -->
 <div class="hero">
   <div class="hero-label">FJTS Vol.1 · Post-Run Survey</div>
   <h1 class="hero-title">1회차 운행 후<br/><span>팀 설문 결과</span></h1>
-  <div class="hero-meta">2026.06.01 수집 · 불참자 답변 생략 · 자유 의견 익명 처리 · 추가 의견 1건 포함</div>
+  <div class="hero-meta">2026.06.01 수집 · 불참자 답변 제외 · 자유 의견은 익명으로 공개 · 추가 의견 1건 포함</div>
   <div class="stats-row">
     <div class="stat"><div class="stat-n">12</div><div class="stat-l">총 응답자</div></div>
     <div class="stat"><div class="stat-n">11</div><div class="stat-l">실제 참석자</div></div>
@@ -104,7 +112,7 @@ body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-se
 
 <!-- 01 준비 & 소통 -->
 <div class="section">
-  <div class="section-title">01 — 준비 및 소통</div>
+  <h2 class="section-title">01 — 준비 및 소통</h2>
   <div class="grid-2">
     <div class="card">
       <div class="card-label">리더와의 소통 및 계획 공유</div>
@@ -146,7 +154,7 @@ body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-se
 
 <!-- 02 코스 & 운행 -->
 <div class="section">
-  <div class="section-title">02 — 코스 &amp; 운행</div>
+  <h2 class="section-title">02 — 코스 &amp; 운행</h2>
   <div class="grid-2">
     <div class="card">
       <div class="card-label">코스 거리 · 난이도 적절성</div>
@@ -175,7 +183,7 @@ body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-se
 
 <!-- 03 장비 & 뉴트리션 -->
 <div class="section">
-  <div class="section-title">03 — 장비 &amp; 뉴트리션</div>
+  <h2 class="section-title">03 — 장비 &amp; 뉴트리션</h2>
   <div class="grid-2">
     <div class="card">
       <div class="card-label">On Cloud Ultra Pro — 백두대간 퍼포먼스</div>
@@ -215,7 +223,7 @@ body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-se
 
 <!-- 04 이동 & 식사 -->
 <div class="section">
-  <div class="section-title">04 — 이동 수단 &amp; 식사</div>
+  <h2 class="section-title">04 — 이동 수단 &amp; 식사</h2>
   <div class="grid-2">
     <div class="card">
       <div class="card-label">미니버스 차량 만족도</div>
@@ -247,12 +255,12 @@ body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-se
 
 <!-- 05 자유 의견 -->
 <div class="section">
-  <div class="section-title">05 — 자유 의견 (익명 · 주제별 분류)</div>
+  <h2 class="section-title">05 — 자유 의견 (익명 · 주제별 분류)</h2>
 
   <!-- 주제별 언급 빈도 차트 -->
   <div class="card" style="margin-bottom:16px;">
     <div class="card-label" style="margin-bottom:16px;">주제별 언급 빈도 (11명 중)</div>
-    <div class="chart-wrap"><canvas id="cTheme" role="img" aria-label="자유 의견 주제별 언급 빈도 차트"></canvas></div>
+    <div class="chart-wrap"><canvas id="cTheme" role="img" aria-label="자유 의견 주제별 언급 빈도 차트">그룹 운영 방식 8명, 타임테이블·코스 8명, 교통수단 운영 5명, 무전·통신 장비 4명, 역할 분업화 4명, 슈즈 정책 3명</canvas></div>
   </div>
 
   <!-- 테마 카드 그리드 -->
@@ -439,22 +447,30 @@ body{background:var(--dark);color:var(--text);font-family:'Noto Sans KR',sans-se
 
 <!-- 06 핵심 인사이트 -->
 <div class="section">
-  <div class="section-title">06 — 핵심 개선 요청 순위</div>
+  <h2 class="section-title">06 — 핵심 개선 요청 순위</h2>
   <div style="display:flex;flex-direction:column;gap:10px;">
-    <div class="insight-card"><div class="insight-num">8</div><div><div class="insight-title">그룹 운영 기준 명확화</div><div class="insight-desc">선두/후미 분리 기준, 컷오프 시간, 레벨 그룹화 방향을 출발 전 확정 요망</div></div></div>
+    <div class="insight-card"><div class="insight-num">8</div><div><div class="insight-title">그룹을 나누는 기준</div><div class="insight-desc">선두·후미를 나누는 기준과 컷오프 시간, 실력별 그룹 편성을 출발 전에 정하자는 의견</div></div></div>
     <div class="insight-card"><div class="insight-num">7</div><div><div class="insight-title">후미 기준 보수적 타임테이블</div><div class="insight-desc">최대 40km · +4,000m 이하, 여름철 거리 조정, 탈출 경로 사전 공유</div></div></div>
-    <div class="insight-card"><div class="insight-num">5</div><div><div class="insight-title">버스 조기 예약 프로세스 구축</div><div class="insight-desc">이전 회차 직후 코스·인원 확정 → 경유지 선확정 → 일괄 예약</div></div></div>
+    <div class="insight-card"><div class="insight-num">5</div><div><div class="insight-title">버스 조기 예약</div><div class="insight-desc">이전 회차가 끝나면 코스와 인원, 경유지를 차례로 정해 한 번에 예약</div></div></div>
     <div class="insight-card"><div class="insight-num">4</div><div><div class="insight-title">무전기 도입 및 통신 체계 수립</div><div class="insight-desc">대간길 불통 구간 대비, 선두/후미 1대씩 배분, GPX 각자 탑재 의무화</div></div></div>
-    <div class="insight-card"><div class="insight-num">4</div><div><div class="insight-title">역할 분업화</div><div class="insight-desc">보급·촬영·GPX·버스 담당 세분화, 사전답사 제도화</div></div></div>
-    <div class="insight-card"><div class="insight-num">3</div><div><div class="insight-title">슈즈 정책 재논의</div><div class="insight-desc">전원 동일 착용 강제 여부 재검토, 개인 최적화 슈즈 허용 방향 공론화</div></div></div>
+    <div class="insight-card"><div class="insight-num">4</div><div><div class="insight-title">역할 분담</div><div class="insight-desc">보급·촬영·GPX·버스 담당을 나누고 사전 답사를 정례화</div></div></div>
+    <div class="insight-card"><div class="insight-num">3</div><div><div class="insight-title">신발 착용 기준 재논의</div><div class="insight-desc">같은 신발을 신는 규정을 다시 살피고 각자 발에 맞는 신발을 허용할지 논의</div></div></div>
   </div>
 </div>
 
-</div>
+</main>
 
 <script>
+if (typeof Chart === 'undefined') {
+  document.querySelectorAll('canvas').forEach(canvas => {
+    const summary = document.createElement('p');
+    summary.textContent = canvas.textContent;
+    canvas.parentElement.style.height = 'auto';
+    canvas.replaceWith(summary);
+  });
+} else {
 const NEON='#A1D06C',AM='#f59e0b',RD='#ef4444',BL='#60a5fa',PU='#a78bfa',GR='#444';
-const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:700}};
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700}};
 
 function donut(id,labels,data,colors){
   new Chart(document.getElementById(id),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors,borderWidth:0,borderRadius:2,spacing:2}]},
@@ -482,6 +498,7 @@ new Chart(document.getElementById('cTheme'),{type:'bar',
     y:{display:false,max:11}},
     plugins:{...base.plugins,
       tooltip:{callbacks:{label:c=>`${c.raw}명 언급`}}}}});
+}
 </script>
 </body>
 </html>

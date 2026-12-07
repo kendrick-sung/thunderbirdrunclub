@@ -251,22 +251,25 @@ section{position:relative;z-index:2;}
 @keyframes livepulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
 @media(prefers-reduced-motion:reduce){.live-badge{animation:none;}.live-dot{animation:none;}}
 </style>
+<link rel="stylesheet" href="../assets/stage-navigation.css">
 </head>
 <body>
+<a class="stage-skip" href="#stage-content">본문으로 건너뛰기</a>
 
 
 <header class="mast">
   <div class="wrap">
     <span class="mark"><i aria-hidden="true"></i>FJTS · VOL.3</span>
-    <a class="back" href="../">← 전체 회차</a>
+    <nav class="stage-mast-links" aria-label="회차 탐색"><a class="back" href="#stage-index">목차</a><a class="back" href="../">← 전체 회차</a></nav>
   </div>
 </header>
 
+<main id="stage-content" tabindex="-1">
 <div class="hero">
   <div class="wrap">
     <div class="kicker">VOL.03 · 2026.07.25 · From Jiri To Seorak</div>
     <h1>무룡고개 → 빼재</h1>
-    <p class="lede">남덕유 능선을 넘은 3회차 · 육십령과 삿갓재에서 대열이 갈라지고, 여섯 명이 빼재까지 마루금을 이었다</p>
+    <p class="lede">남덕유 능선을 넘은 3회차. 육십령과 삿갓재에서 대열이 갈라졌고 여섯 명이 빼재에 닿았다</p>
 
     <div class="cmpbox">
       <div class="cmp-hd">
@@ -282,13 +285,28 @@ section{position:relative;z-index:2;}
   </div>
 </div>
 
-<section class="blk">
+<nav class="stage-index" id="stage-index" tabindex="-1" aria-labelledby="stage-index-label">
   <div class="wrap">
-    <div class="lbl">Briefing</div>
-    <h2>새벽으로 벌고, 한낮을 버티고, 마루금을 이었다</h2>
+    <div class="lbl" id="stage-index-label">목차</div>
+    <ul role="list">
+      <li><a href="#briefing">개요</a></li>
+      <li><a href="#route">지도</a></li>
+      <li><a href="#profile">고도</a></li>
+      <li><a href="#fork">중간 이탈</a></li>
+      <li><a href="#timetable">시간표</a></li>
+      <li><a href="#supply">보급</a></li>
+      <li><a href="#notes">회고</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="blk" id="briefing" tabindex="-1" aria-labelledby="briefing-label">
+  <div class="wrap">
+    <div class="lbl" id="briefing-label">Briefing</div>
+    <h2>남덕유 능선을 넘어 19:58 빼재 도착</h2>
     <div class="brief">
       <div>
-        <p class="p1">무룡고개(영취산)에서 빼재까지. 새벽의 선선함으로 전반부를 벌고, 남덕유·무룡산 능선의 한낮 폭염을 페이스를 눌러 버틴 뒤, 백암봉 이후 마루금을 일몰 전후 야간 모드로 이어 19:58 빼재에 닿았다. 계획보다 52분 빠른 완주.</p>
+        <p class="p1">무룡고개(영취산)에서 출발해 선선한 새벽에 거리를 벌었다. 한낮에는 더위 때문에 남덕유·무룡산 능선에서 속도를 늦췄다. 백암봉을 지나 마루금을 따랐고, 해 질 무렵까지 걸음을 이어 19:58 빼재에 닿았다. 계획보다 52분 빨랐다.</p>
         <p>대열은 두 번 갈라졌다. 06:41 육십령에서 김정효가 하산했고, 12:11 삿갓재대피소에서 이주영·전성현·성기연 세 명이 황점 방면으로 내려섰다(15:34 하산 완료). 백암봉 분기점에서는 곤도라 단축(플랜 B) 없이 남은 여섯 명 전원이 플랜 A로 진입했다.</p>
         <div class="crew">
           <div class="ct">Crew · 10명</div>
@@ -309,9 +327,9 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="route" tabindex="-1" aria-labelledby="route-label">
   <div class="wrap">
-    <div class="lbl">Route · 경로</div>
+    <div class="lbl" id="route-label">Route · 경로</div>
     <h2>남덕유 능선을 넘어 빼재로</h2>
     <p class="note">무룡고개에서 육십령·서봉·남덕유를 지나 삿갓재·백암봉 분기, 플랜 A는 갈미봉을 넘어 빼재까지. GPX 실측 트랙.</p>
     <div class="cvbox"><canvas id="map-canvas"></canvas><div class="cvtag">N &uarr; · 44.2 KM</div></div>
@@ -324,29 +342,29 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="profile" tabindex="-1" aria-labelledby="profile-label">
   <div class="wrap">
-    <div class="lbl">Profile · 고도</div>
+    <div class="lbl" id="profile-label">Profile · 고도</div>
     <p class="secnote">GPX 원본 무필터 · 누적상승 ▲4,056m · 최고점 남덕유산 1,523m</p>
     <div class="profbox"><canvas id="prof-canvas"></canvas></div>
     <p class="secnote" style="letter-spacing:.02em;">좁은 화면에선 좌우로 밀어 보세요 — 커서를 올리면 위치별 고도를 읽습니다.</p>
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="fork" tabindex="-1" aria-labelledby="fork-label">
   <div class="wrap">
-    <div class="lbl">The Fork · 실제 분기</div>
+    <div class="lbl" id="fork-label">The Fork · 실제 분기</div>
     <h2>삿갓재에서 갈라지고, 백암봉에서 빼재로</h2>
-    <p class="note">설천봉 곤도라 단축(플랜 B)은 쓰지 않았다. 삿갓재에서 세 명이 황점으로 내려서고, 남은 여섯 명이 백암봉에서 플랜 A로 진입해 빼재까지 이었다.</p>
+    <p class="note">삿갓재에서 세 명이 황점으로 내려갔다. 남은 여섯 명은 백암봉에서 플랜 A를 따라 빼재까지 갔다. 설천봉 곤도라로 단축하는 플랜 B는 이용하지 않았다.</p>
     <div class="fork">
       <div class="track b">
         <div class="th"><span class="tn">완주조 · 6명</span><span class="tt2">플랜 A · 마루금 유지</span></div>
-        <p>백암봉 → 귀봉 → 지봉 → 갈미봉 → 빼재. 마루금을 그대로 이었다. 지봉 급업힐과 일몰 전후 야간 구간이 후반부에 몰렸고, 19:58 빼재 도착 — 계획보다 52분 빨랐다.</p>
+        <p>백암봉에서 귀봉·지봉·갈미봉을 지나 빼재까지 마루금을 따랐다. 지봉의 가파른 오르막과 해 질 무렵의 야간 운행은 후반에 몰렸다. 빼재에는 계획보다 52분 빠른 19:58에 도착했다.</p>
         <div class="st"><div><b>45.4 KM</b><i>실측 거리</i></div><div><b>▲4,060</b><i>누적상승</i></div><div><b>19:58</b><i>피니시</i></div></div>
       </div>
       <div class="track">
         <div class="th"><span class="tn">하산조 · 3명</span><span class="tt2">삿갓재 · 황점</span></div>
-        <p>삿갓재대피소에서 황점 방면으로 하산, 15:34 종료. 이주영 · 전성현 · 성기연.</p>
+        <p>이주영·전성현·성기연은 삿갓재대피소에서 황점 방면으로 내려가 15:34에 하산을 마쳤다.</p>
         <div class="st"><div><b>29.9 KM</b><i>실측 거리</i></div><div><b>▲2,563</b><i>누적상승</i></div><div><b>15:34</b><i>하산</i></div></div>
       </div>
     </div>
@@ -358,9 +376,9 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="timetable" tabindex="-1" aria-labelledby="timetable-label">
   <div class="wrap">
-    <div class="lbl">The Day · 운행 기록</div>
+    <div class="lbl" id="timetable-label">The Day · 운행 기록</div>
     <h2>02:57 무룡고개 → 19:58 빼재</h2>
     <p class="note">검정은 계획 시각, 초록은 가민 실측 통과시각(완주조 기준). 누적거리는 계획값, 누적상승은 GPX 원본 무필터 기준. 계획 대비 52분 빠른 완주.</p>
     <div class="tt-wrap">
@@ -385,11 +403,11 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="supply" tabindex="-1" aria-labelledby="supply-label">
   <div class="wrap">
-    <div class="lbl">Supply · 보급</div>
+    <div class="lbl" id="supply-label">Supply · 보급</div>
     <h2>공통 보급은 김밥 · 쉐이크 · 대피소 중식뿐</h2>
-    <p class="note">그 외 석식·행동식·물은 전원 개인 준비. 삿갓재 이후 19.6km · ▲1,306m는 무보급 구간이었다.</p>
+    <p class="note">저녁과 행동식, 물은 각자 챙겼다. 삿갓재 이후 19.6km 구간(누적상승 1,306m)에는 추가 보급처가 없었다.</p>
     <div class="sgrid">
       <div>
         <div class="srow"><span class="w">~02:00</span><span class="d">CU 양재역점 김밥/햄버거 (출발 전) · 공통 <small>구매 전성현</small></span></div>
@@ -431,9 +449,9 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk blk-last">
+<section class="blk blk-last" id="notes" tabindex="-1" aria-labelledby="notes-label">
   <div class="wrap">
-    <div class="lbl">Notes · 회고</div>
+    <div class="lbl" id="notes-label">Notes · 회고</div>
     <h2>3회차를 다녀온 대원들이 남긴 회고</h2>
     <div class="notes">
       <div class="ntheme">
@@ -505,12 +523,14 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
+</main>
+
 <footer class="close">
   <div class="wrap">
-    <div class="pn">
-      <a href="../vol2/">← VOL.2 여원재 → 무룡고개</a>
+    <nav class="pn" aria-label="이전·다음 회차">
+      <a rel="prev" href="../vol2/">← VOL.2 여원재 → 무룡고개</a>
       <span>VOL.4 빼재 → 우두령 — 준비 중</span>
-    </div>
+    </nav>
     <div class="meta">Thunderbird Running Club · FJTS VOL.3 · 2026.07.25 · 무룡고개 → 빼재 44.2KM ▲4,060M</div>
   </div>
 </footer>

@@ -159,6 +159,13 @@ a{color:inherit;text-decoration:none;}
 .foot .badge{display:inline-block;background:var(--amber);color:var(--carbon);padding:3px 8px;border-radius:2px;font-weight:700;margin-bottom:8px;}
 /* ---- responsive ---- */
 @media(max-width:780px){.cols{grid-template-columns:1fr;}.media-grid{grid-template-columns:1fr;}.navlinks a{font-size:12px;padding:5px 7px;}.nav-util{display:none;}}
+@media(max-width:780px){
+  .navbar{height:auto;flex-wrap:wrap;padding:5px 6px;}
+  .navlinks{flex:1 1 230px;margin:0;}
+  .navlinks a,.logo-pill{display:inline-flex;align-items:center;min-height:36px;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+.navbar a:focus-visible{outline:2px solid currentColor;outline-offset:-2px;}
 </style>
 </head>
 <body>
@@ -177,8 +184,8 @@ a{color:inherit;text-decoration:none;}
   </div>
 
   <!-- primary nav (carbon) -->
-  <div class="carbon navbar">
-    <span class="logo-pill">FJTS</span>
+  <nav class="carbon navbar" aria-label="2회차 운행 자료">
+    <a class="logo-pill" href="../" aria-label="2회차 운행 기록으로 돌아가기">← VOL.2</a>
     <div class="navlinks">
       <a href="#sec-info" class="active">개요</a>
       <a href="#sec-map">지도</a>
@@ -190,7 +197,7 @@ a{color:inherit;text-decoration:none;}
     <div class="nav-util">
       <span class="chip-amber">Thunderbird RC</span>
     </div>
-  </div>
+  </nav>
   <!-- secondary strip -->
   <div class="subnav">
     <span>여원재 → 무룡고개</span><span class="sv">43.7km</span><span class="sv">▲4,015m</span>
@@ -201,7 +208,7 @@ a{color:inherit;text-decoration:none;}
   <div class="hero chamfer plate">
     <div class="eyebrow">The Thunderbird Way 2 · Ridges</div>
     <h1>FJTS<br/>VOL.2</h1>
-    <div class="sub">백두대간 2회차 — 여원재에서 무룡고개까지. 폭염 기준 재설계된 10–12분/km 생존 페이스. 컨디션에 따라 지지리계곡에서 운행 종료 가능.</div>
+    <div class="sub">백두대간 2회차는 여원재에서 무룡고개까지다. 폭염에 맞춰 페이스를 10–12분/km로 잡았다. 컨디션에 따라 지지리계곡에서 운행을 마칠 수 있다.</div>
     <a href="#sec-timetable" class="go"><span class="go-circle">▶</span><span class="go-txt">운행 타임테이블 보기</span></a>
   </div>
 
@@ -435,7 +442,7 @@ a{color:inherit;text-decoration:none;}
         </div>
         <div class="plate mcard">
           <div class="label-bar"><span class="lb-glyph">▣</span>전성현<span class="lb-role">고프로 1</span></div>
-          <ol class="mc-list"><li>인터뷰·표정 위주 (정지/걸을 때, 뛰며 촬영 자제)</li><li>뻔한·교육적 질문 지양 · 너무 길게 X</li><li>인터뷰만 너무 집착할 필요는 없음</li></ol>
+          <ol class="mc-list"><li>인터뷰·표정 위주 (정지/걸을 때, 뛰며 촬영 자제)</li><li>뻔하거나 가르치려 드는 질문은 피하고 짧게 묻기</li><li>인터뷰에만 매달릴 필요는 없다</li></ol>
         </div>
         <div class="plate mcard">
           <div class="label-bar"><span class="lb-glyph">▣</span>김형돈<span class="lb-role">고프로 2·필름</span></div>

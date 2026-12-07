@@ -203,22 +203,25 @@ section{position:relative;z-index:2;}
 .profbox canvas{display:block;height:300px;touch-action:pan-x pan-y;}
 .secnote{margin:14px 0 0;font-family:var(--font-mono);font-size:13px;color:var(--label);letter-spacing:.06em;}
 </style>
+<link rel="stylesheet" href="../assets/stage-navigation.css">
 </head>
 <body>
+<a class="stage-skip" href="#stage-content">본문으로 건너뛰기</a>
 
 
 <header class="mast">
   <div class="wrap">
     <span class="mark"><i aria-hidden="true"></i>FJTS · VOL.2</span>
-    <a class="back" href="../">← 전체 회차</a>
+    <nav class="stage-mast-links" aria-label="회차 탐색"><a class="back" href="#stage-index">목차</a><a class="back" href="../">← 전체 회차</a></nav>
   </div>
 </header>
 
+<main id="stage-content" tabindex="-1">
 <div class="hero">
   <div class="wrap">
     <div class="kicker">VOL.02 · 2026.06.27 · From Jiri To Seorak</div>
     <h1>여원재 → 무룡고개</h1>
-    <p class="lede">백운산 급업힐을 야간에 넘는 2회차 · 폭염 대응 10~12분/km 생존 페이스</p>
+    <p class="lede">폭염에는 10~12분/km 페이스로 이동하고 백운산의 가파른 오르막은 밤에 넘는 계획</p>
 
     <div class="cmpbox">
       <div class="cmp-hd">
@@ -234,14 +237,28 @@ section{position:relative;z-index:2;}
   </div>
 </div>
 
-<section class="blk">
+<nav class="stage-index" id="stage-index" tabindex="-1" aria-labelledby="stage-index-label">
   <div class="wrap">
-    <div class="lbl">Briefing</div>
-    <h2>폭염 기준 생존 페이스, 백운산은 야간에</h2>
+    <div class="lbl" id="stage-index-label">목차</div>
+    <ul role="list">
+      <li><a href="#briefing">개요</a></li>
+      <li><a href="#route">지도</a></li>
+      <li><a href="#profile">고도</a></li>
+      <li><a href="#timetable">시간표</a></li>
+      <li><a href="#supply">보급</a></li>
+      <li><a href="#notes">회고</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="blk" id="briefing" tabindex="-1" aria-labelledby="briefing-label">
+  <div class="wrap">
+    <div class="lbl" id="briefing-label">Briefing</div>
+    <h2>한낮엔 속도를 늦추고 백운산은 밤에</h2>
     <div class="brief">
       <div>
-        <p class="p1">백두대간 2회차, 여원재에서 무룡고개까지. 폭염을 기준으로 다시 짠 10~12분/km 생존 페이스로 움직이고, 컨디션에 따라 지지리계곡에서 운행을 종료할 수 있다.</p>
-        <p>새벽의 선선함으로 전반부를 벌고, 한낮 폭염 구간은 페이스를 눌러 버티며, 백운산 급업힐을 야간 모드로 넘어 마지막 능선을 잇는다.</p>
+        <p class="p1">여원재에서 무룡고개까지 이어지는 백두대간 2회차다. 폭염에 맞춰 페이스를 10~12분/km로 잡았다. 컨디션에 따라 지지리계곡에서 운행을 마칠 수 있다.</p>
+        <p>선선한 새벽에 거리를 벌고, 한낮의 더위에는 속도를 늦추는 계획이다. 백운산의 가파른 오르막은 밤에 넘어 마지막 능선으로 향한다.</p>
         <div class="crew">
           <div class="ct">Crew · 7명</div>
           <div class="cl"><b>김재면</b> <span class="ld">LEAD</span> <span class="sep">·</span> 전성현 <span class="sep">·</span> 김대원 <span class="sep">·</span> 정의민 <span class="sep">·</span> 성기연 <span class="sep">·</span> 김형돈 <span class="sep">·</span> 박재수</div>
@@ -259,9 +276,9 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="route" tabindex="-1" aria-labelledby="route-label">
   <div class="wrap">
-    <div class="lbl">Route · 경로</div>
+    <div class="lbl" id="route-label">Route · 경로</div>
     <h2>고남산·봉화산을 지나 백운산으로</h2>
     <p class="note">여원재에서 매요마을·복성이재를 지나 봉화산·백운산 능선을 넘어 무룡고개까지. GPX 실측 트랙.</p>
     <div class="cvbox"><canvas id="map-canvas"></canvas><div class="cvtag">N &uarr; · 43.7 KM</div></div>
@@ -274,18 +291,18 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="profile" tabindex="-1" aria-labelledby="profile-label">
   <div class="wrap">
-    <div class="lbl">Profile · 고도</div>
+    <div class="lbl" id="profile-label">Profile · 고도</div>
     <p class="secnote">GPX 실측 · 누적상승 ▲4,015m · 최고점 백운산 1,301m</p>
     <div class="profbox"><canvas id="prof-canvas"></canvas></div>
     <p class="secnote" style="letter-spacing:.02em;">좁은 화면에선 좌우로 밀어 보세요 — 커서를 올리면 위치별 고도를 읽습니다.</p>
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="timetable" tabindex="-1" aria-labelledby="timetable-label">
   <div class="wrap">
-    <div class="lbl">The Day · 운행 기록</div>
+    <div class="lbl" id="timetable-label">The Day · 운행 기록</div>
     <h2>03:00 여원재 → 19:00 무룡고개</h2>
     <p class="note">계획 시각과 가민 실측 통과시각을 함께 표기했다. 폭염 기준 설계.</p>
     <div class="tt-wrap">
@@ -307,11 +324,11 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="supply" tabindex="-1" aria-labelledby="supply-label">
   <div class="wrap">
-    <div class="lbl">Supply · 보급</div>
+    <div class="lbl" id="supply-label">Supply · 보급</div>
     <h2>폭염 대응 · 지지리계곡 차량 쿨링 보급</h2>
-    <p class="note">중간 보급이 어려워 1.5~2L 지참. 지지리계곡 차량 보급으로 백운산 급업힐 전 완충한다.</p>
+    <p class="note">중간에 물을 구하기 어려워 1.5~2L를 챙긴다. 백운산을 오르기 전 지지리계곡에서 차량 보급으로 물을 가득 채운다.</p>
     <div class="sgrid">
       <div>
         <div class="srow"><span class="w">~02:00</span><span class="d">휴게소 김밥 식사 (출발 전)</span></div>
@@ -331,9 +348,9 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk blk-last">
+<section class="blk blk-last" id="notes" tabindex="-1" aria-labelledby="notes-label">
   <div class="wrap">
-    <div class="lbl">Notes · 회고</div>
+    <div class="lbl" id="notes-label">Notes · 회고</div>
     <h2>2회차를 다녀온 대원들이 남긴 회고</h2>
     <div class="notes">
       <div class="ntheme">
@@ -368,12 +385,14 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
+</main>
+
 <footer class="close">
   <div class="wrap">
-    <div class="pn">
-      <a href="../vol1/">← VOL.1 중산리 → 여원재</a>
-      <a href="../vol3/">VOL.3 무룡고개 → 빼재 →</a>
-    </div>
+    <nav class="pn" aria-label="이전·다음 회차">
+      <a rel="prev" href="../vol1/">← VOL.1 중산리 → 여원재</a>
+      <a rel="next" href="../vol3/">VOL.3 무룡고개 → 빼재 →</a>
+    </nav>
     <div class="meta">Thunderbird Running Club · FJTS VOL.2 · 2026.06.27 · 여원재 → 무룡고개 43.7KM ▲3,834M</div>
   </div>
 </footer>

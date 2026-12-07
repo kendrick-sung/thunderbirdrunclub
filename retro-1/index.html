@@ -12,6 +12,9 @@
 <style>
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  .home-link{display:inline-flex;align-items:center;min-height:44px;color:#A1D06C;text-underline-offset:4px;}
+  a:focus-visible{outline:3px solid currentColor;outline-offset:3px;}
   body{margin:0;background:#F6F4EC;color:#1E1E18;font-family:'Pretendard',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.62;}
   ::selection{background:#A1D06C;color:#1E1E18;}
   .wrap{max-width:1000px;margin:0 auto;padding:0 28px;}
@@ -169,11 +172,11 @@
   <div style="position:absolute;top:-160px;right:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(161,208,108,.14),transparent 62%);pointer-events:none;"></div>
   <div class="wrap" style="position:relative;z-index:2;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(190,220,158,.22);padding-bottom:16px;">
-      <div class="mono" style="font-size:12px;letter-spacing:.24em;color:#A1D06C;font-weight:700;text-transform:uppercase;">From Jiri To Seorak</div>
+      <div class="mono" style="font-size:12px;letter-spacing:.24em;color:#A1D06C;font-weight:700;text-transform:uppercase;"><a class="home-link" href="../">← FJTS 홈</a></div>
       <div class="mono" style="font-size:11px;letter-spacing:.14em;color:#9C9377;">RETROSPECTIVE · 비용 정산</div>
     </div>
     <h1 style="font-weight:800;font-size:clamp(30px,6vw,52px);line-height:1.02;letter-spacing:-.02em;margin:34px 0 0;">1·2회차 비용 정산 회고<span style="color:#A1D06C;">.</span></h1>
-    <div style="font-weight:700;font-size:clamp(15px,2.2vw,20px);color:#E9E5D8;margin-top:14px;">참석률 제고 · 참석자 부담 완화 방안 미팅</div>
+    <div style="font-weight:700;font-size:clamp(15px,2.2vw,20px);color:#E9E5D8;margin-top:14px;">참석을 늘리고 비용 부담을 줄이기 위한 회의</div>
     <div class="stats" style="margin-top:32px;">
       <div class="tile dark"><div class="k">일정</div><div class="v">07.08 <span style="font-size:13px;color:#9C9377;">수</span></div></div>
       <div class="tile dark"><div class="k">시간</div><div class="v">22:00<span style="font-size:13px;color:#9C9377;">–23:00</span></div></div>
@@ -188,11 +191,11 @@
   <div class="wrap">
     <div class="eyebrow">Overview · 60 min</div>
     <h2>회의 개요</h2>
-    <p class="lead">초반 회차를 진행하며 <b>참석률이 눈에 띄게 떨어졌고</b>, 그만큼 참석자 1인당 부담이 커졌습니다. 3회차 시작 전, 참석률을 높이고 부담을 완화할 <b>비용 분담 방식</b>을 정하는 자리입니다. 아래 <b>①→⑤ 순서</b>대로 진행하며, 모든 논의는 감이 아니라 <b>1·2회차 실측 데이터</b>를 근거로 합니다. <b>미팅 후 정리한 회고 결과(소감·결정·피드백)</b>는 문서 <b>맨 아래</b>에 있습니다.</p>
+    <p class="lead">2회차에는 <b>참석률이 눈에 띄게 떨어졌고</b> 참석자 1인당 비용이 늘었습니다. 3회차에 앞서 참석 문턱을 낮출 <b>비용 분담 방식</b>을 정합니다. <b>①→⑤ 순서</b>로 진행하며, 논의는 <b>1·2회차 실제 지출 내역</b>을 바탕으로 합니다. <b>소감·결정·피드백</b>은 문서 <b>맨 아래</b>에서 확인할 수 있습니다.</p>
 
     <div class="subhead">목차 · 진행 순서</div>
     <a class="ag" href="#sec-1"><div class="no">1</div><div><h3>1·2회차 진행 소감</h3><p>참석자 전원 한 마디 — 좋았던 점 / 아쉬웠던 점 / 바라는 점.</p></div><div class="time">~10min</div><div class="go">↓</div></a>
-    <a class="ag" href="#sec-2"><div class="no">2</div><div><h3>회의 목적 상기 &amp; 데이터 공유</h3><p>실측 정산 데이터와 "숫자가 말하는 것"으로 문제를 같은 그림으로 맞추고 시작.</p></div><div class="time">~5min</div><div class="go">↓</div></a>
+    <a class="ag" href="#sec-2"><div class="no">2</div><div><h3>회의 목적 상기 &amp; 데이터 공유</h3><p>두 회차 지출을 비교해 참석 인원과 1인당 비용의 변화를 확인합니다.</p></div><div class="time">~5min</div><div class="go">↓</div></a>
     <a class="ag" href="#sec-3"><div class="no">3</div><div><h3>분담 방안 논의 <span class="mono" style="font-size:12px;color:#8a8368;">(취소 정책·부대비용 포함)</span></h3><p>미참여 지원(3만원·5만원)과 현행을 한 화면에서 비교.</p></div><div class="time">~30min</div><div class="go">↓</div></a>
     <a class="ag" href="#sec-4"><div class="no">4</div><div><h3>클럽장 공지사항</h3><p>운영 관련 전달 사항.</p></div><div class="time">~5min</div><div class="go">↓</div></a>
     <a class="ag" href="#sec-5"><div class="no">5</div><div><h3>이후 진행 방식 <span class="mono" style="font-size:12px;color:#8a8368;">(시간 여유 시)</span></h3><p>휴식·리딩·식사 등 3회차부터의 운영 방식 논의.</p></div><div class="time">~5min</div><div class="go">↓</div></a>
@@ -221,7 +224,7 @@
   <div class="wrap">
     <div class="eyebrow">Agenda ② · 데이터 공유</div>
     <h2>실측 정산 데이터</h2>
-    <p class="lead">먼저 사실부터. 두 회차의 실제 지출 내역이며, 굵게 강조된 숫자가 이번 회의의 출발점입니다.</p>
+    <p class="lead">두 회차의 교통비와 식비를 항목별로 정리했습니다.</p>
 
     <div class="subhead">1회차 · FJTS (지리산 성삼재 구간) · 13명</div>
     <div class="scroll dt">
@@ -268,8 +271,8 @@
 <section>
   <div class="wrap">
     <div class="eyebrow">Agenda ② · 데이터 해석</div>
-    <h2>숫자가 말하는 것</h2>
-    <p class="lead">1회차에서 2회차 사이에 벌어진 일 — 그리고 이게 왜 <b>부담</b>의 문제인지.</p>
+    <h2>참석 인원과 1인당 비용의 변화</h2>
+    <p class="lead">회차별 참석 인원과 버스비를 비교하면 1인당 <b>부담</b>이 얼마나 달라졌는지 알 수 있습니다.</p>
 
     <div class="stats">
       <div class="tile"><div class="k">참석 인원</div><div class="v">13 → 7<span style="font-size:12px;color:#8a8368;"> 명</span></div><div class="d bad">▼ 46%</div></div>
@@ -279,7 +282,7 @@
     </div>
 
     <!-- 악순환 다이어그램 -->
-    <div class="subhead">① 왜 부담이 커지나 — 악순환 구조</div>
+    <div class="subhead">① 참석 인원이 줄면 1인당 비용이 늘어나는 이유</div>
     <figure class="diagram" style="margin:0;">
       <svg viewBox="0 0 700 430" role="img" aria-label="참석 인원 감소가 1인당 부담 증가로, 다시 참석 망설임으로 이어지는 악순환 다이어그램">
         <defs>
@@ -314,11 +317,11 @@
           <text x="133" y="229" text-anchor="middle" font-size="15">참석 망설임 →</text>
         </g>
       </svg>
-      <figcaption>버스 대절료는 인원과 무관하게 고정 → 인원이 줄면 나눌 사람이 줄어 1인당 부담이 튀고, 부담이 커지니 다음 참석을 망설이게 되는 구조.</figcaption>
+      <figcaption>버스 대절료는 참석 인원과 관계없이 정해져 있습니다. 나눠 낼 사람이 줄면 1인당 부담이 커지고, 다음 회차 참석도 망설이게 됩니다.</figcaption>
     </figure>
 
     <!-- 고정비 vs 변동비 -->
-    <div class="subhead">② 2회차 비용 구성 — 고정비가 지배한다</div>
+    <div class="subhead">② 2회차 비용에서 버스 대절료가 차지하는 비중</div>
     <div class="diagram">
       <div class="stack">
         <div style="width:75.1%;background:#20231C;">버스(고정) ₩750,000 · 75%</div>
@@ -434,7 +437,7 @@
   <div class="wrap">
     <div class="eyebrow">Agenda ④ · 5 min</div>
     <h2>클럽장 공지사항</h2>
-    <p class="lead">운영 관련 전달 사항 — 일정·준비물·기타 안내.</p>
+    <p class="lead">일정과 준비물 등 운행에 필요한 내용을 공유합니다.</p>
     <div class="callout soft" style="margin-top:20px;">회의 당일 클럽장이 공유하는 공지를 이 자리에서 전달합니다. <span style="color:#8a8368;">(내용은 당일 업데이트)</span></div>
   </div>
 </section>
@@ -444,7 +447,7 @@
   <div class="wrap">
     <div class="eyebrow">Agenda ⑤ · 시간 여유 시</div>
     <h2>이후 진행 방식</h2>
-    <p class="lead">3회차부터의 운영 방식 논의. 시간이 남으면 아래 항목을 다룹니다. <span class="mono" style="font-size:12px;color:#8a8368;">논의 결과는 맨 아래 <a href="#sec-result" style="color:#5A8C21;">회고 결과</a>에.</span></p>
+    <p class="lead">시간이 남으면 3회차부터 휴식, 리딩, 식사를 어떻게 운영할지 논의합니다. <span class="mono" style="font-size:12px;color:#8a8368;">논의 결과는 맨 아래 <a href="#sec-result" style="color:#5A8C21;">회고 결과</a>에.</span></p>
     <div class="opt" style="margin-top:22px;">
       <div class="card"><div class="tag">Rest</div><h3 style="margin-top:6px;">휴식</h3><p style="margin:8px 0 0;font-size:13.5px;color:#43413a;">휴식 지점·시간 운영 방식.</p></div>
       <div class="card"><div class="tag">Leading</div><h3 style="margin-top:6px;">리딩</h3><p style="margin:8px 0 0;font-size:13.5px;color:#43413a;">선두·후미 및 페이스 운영.</p></div>
@@ -458,7 +461,7 @@
   <div class="wrap">
     <div class="eyebrow">Retro Result · 미팅 후 정리</div>
     <h2>회고 결과</h2>
-    <p class="lead">7/8 회고 미팅(참석 <b>13명</b>)에서 나온 <b>소감·결정 사항·운영 방식·다음 단계</b>를 한곳에 모았습니다. 위 안건(①~⑤)을 근거로 논의한 결과이며, <b>3회차부터 적용</b>합니다.</p>
+    <p class="lead">7/8 회고 회의에 <b>13명</b>이 참석했습니다. 안건 ①~⑤를 논의했고, 여기 정리한 <b>분담 기준과 운영 방식</b>은 <b>3회차부터 적용</b>합니다.</p>
 
     <!-- ── 소감 ── -->
     <div class="subhead">01 · 소감 — Keep / Problem / Try</div>
@@ -565,12 +568,12 @@
     <div class="subhead">04 · 다음 단계 · 액션 아이템</div>
     <p style="font-size:13px;color:#6b6655;margin:2px 0 0;"><span class="mono" style="font-size:12px;color:#5A8C21;">DONE</span> 이번 회고에서 확정 · <span class="mono" style="font-size:12px;color:#B4471F;">OPEN</span> 이후 진행할 과제.</p>
     <div class="tasks">
-      <div class="task"><span class="owner">강호</span><div class="what">버스 휴식 방안 탐색 — 장거리 이동 중 편안히 쉴 수 있는 대안 조사</div><span class="st open">OPEN</span></div>
-      <div class="task"><span class="owner">의재</span><div class="what">음식 다양성 기록 — 회차별 시도한 메뉴를 아카이브·데이터로 정리</div><span class="st open">OPEN</span></div>
-      <div class="task"><span class="owner">기연</span><div class="what">프로젝트 결과 웹사이트 제작 — 후속 참여자를 위한 가이드라인 구축</div><span class="st open">OPEN</span></div>
-      <div class="task"><span class="owner">의민</span><div class="what">회차별 후기 작성·취합 — 후기·주의사항을 기록·취합해 데이터베이스화</div><span class="st open">OPEN</span></div>
-      <div class="task"><span class="owner">리더</span><div class="what">버스 예약 조정 — 후미 완주를 위해 운행 시간을 여유롭게 재설정</div><span class="st open">OPEN</span></div>
-      <div class="task"><span class="owner">승훈</span><div class="what">패치 부착 논의 — 의류 계약을 바탕으로 썬더버드 로고 부착 가능 여부 검토</div><span class="st open">OPEN</span></div>
+      <div class="task"><span class="owner">강호</span><div class="what">장거리 버스 이동 중 편하게 쉴 방법 조사</div><span class="st open">OPEN</span></div>
+      <div class="task"><span class="owner">의재</span><div class="what">회차마다 시도한 메뉴를 기록</div><span class="st open">OPEN</span></div>
+      <div class="task"><span class="owner">기연</span><div class="what">후속 참여자를 위한 프로젝트 기록과 안내를 웹사이트로 제작</div><span class="st open">OPEN</span></div>
+      <div class="task"><span class="owner">의민</span><div class="what">회차별 후기와 주의사항을 모아 데이터베이스에 기록</div><span class="st open">OPEN</span></div>
+      <div class="task"><span class="owner">리더</span><div class="what">후미도 완주할 수 있도록 버스 시간을 여유 있게 조정</div><span class="st open">OPEN</span></div>
+      <div class="task"><span class="owner">승훈</span><div class="what">의류 계약 조건에 따라 썬더버드 로고 패치를 붙일 수 있는지 검토</div><span class="st open">OPEN</span></div>
       <div class="task"><span class="owner">전체</span><div class="what">비용 분담 정책 — 미참여자 ₩30,000 지원(완화안 1)으로 확정</div><span class="st done">DONE</span></div>
       <div class="task"><span class="owner">그룹</span><div class="what">최소 인원 설정 — 7명 기준, 미달 시 5명이라도 진행해 흐름 유지</div><span class="st done">DONE</span></div>
       <div class="task"><span class="owner">그룹</span><div class="what">취소 비용 정산 — 미참여 회비 + 예약된 특수비용 별도 분담으로 확정</div><span class="st done">DONE</span></div>

@@ -268,21 +268,24 @@ section{position:relative;z-index:2;}
 @keyframes livepulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
 @media(prefers-reduced-motion:reduce){.live-badge{animation:none;}.live-dot{animation:none;}}
 </style>
+<link rel="stylesheet" href="../assets/stage-navigation.css">
 </head>
 <body>
+<a class="stage-skip" href="#stage-content">본문으로 건너뛰기</a>
 
 <header class="mast">
   <div class="wrap">
     <span class="mark"><i aria-hidden="true"></i>FJTS · VOL.4</span>
-    <a class="back" href="../">← 전체 회차</a>
+    <nav class="stage-mast-links" aria-label="회차 탐색"><a class="back" href="#stage-index">목차</a><a class="back" href="../">← 전체 회차</a></nav>
   </div>
 </header>
 
+<main id="stage-content" tabindex="-1">
 <div class="hero">
   <div class="wrap">
     <div class="kicker">VOL.04 · 2026.09.19 · From Jiri To Seorak</div>
     <h1>빼재 → 우두령</h1>
-    <p class="lede">좋은 기온과 부항령 차량 보급으로 버틴 4회차 · 아홉 명이 함께 우두령까지 마루금을 이었다</p>
+    <p class="lede">선선한 날씨에 부항령에서 차량 보급을 받은 뒤 아홉 명이 함께 우두령까지 갔다</p>
 
     <div class="cmpbox">
       <div class="cmp-hd">
@@ -298,14 +301,30 @@ section{position:relative;z-index:2;}
   </div>
 </div>
 
-<section class="blk">
+<nav class="stage-index" id="stage-index" tabindex="-1" aria-labelledby="stage-index-label">
   <div class="wrap">
-    <div class="lbl">Briefing</div>
-    <h2>좋은 날씨와 한 번의 보급으로, 아홉이 함께 이었다</h2>
+    <div class="lbl" id="stage-index-label">목차</div>
+    <ul role="list">
+      <li><a href="#briefing">개요</a></li>
+      <li><a href="#route">지도</a></li>
+      <li><a href="#profile">고도</a></li>
+      <li><a href="#timetable">시간표</a></li>
+      <li><a href="#supply">보급</a></li>
+      <li><a href="#story">미디어</a></li>
+      <li><a href="#notes">회고</a></li>
+      <li><a href="#kit-checklist">장비 체크리스트</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="blk" id="briefing" tabindex="-1" aria-labelledby="briefing-label">
+  <div class="wrap">
+    <div class="lbl" id="briefing-label">Briefing</div>
+    <h2>부항령에서 보급하고 아홉 명이 우두령에 도착</h2>
     <div class="brief">
       <div>
-        <p class="p1">백두대간 4회차, 빼재에서 우두령까지. 03:36 출발해 삼봉산·대덕산·삼도봉을 넘고 18:43 우두령에 닿았다. 선선한 9월 날씨와 부항령 차량 CP가 후반부를 다시 움직이게 했고, <b>9명 전원이 완주</b>했다.</p>
-        <p>안개와 이슬, 벌 쏘임과 미끄러짐, 여름 끝의 무성한 수풀은 새 변수였다. 부항령 이후에는 탈수 증상과 허리 통증을 서로 살피며 페이스를 맞췄고, 삼도봉 이후 정돈된 길과 마지막 3km 다운힐을 함께 달려 마무리했다.</p>
+        <p class="p1">03:36 빼재를 출발해 삼봉산·대덕산·삼도봉을 넘었다. 선선한 9월 날씨와 부항령 차량 보급이 후반 운행에 도움이 됐다. 18:43 우두령에 도착해 <b>9명 전원이 완주</b>했다.</p>
+        <p>안개와 이슬, 여름 끝의 무성한 수풀이 길을 어렵게 했다. 벌에 쏘이거나 미끄러지는 일도 있었다. 부항령을 지나서는 탈수 증상과 허리 통증을 서로 살피며 속도를 맞췄다. 삼도봉 너머 잘 정비된 길과 마지막 3km 내리막은 함께 달렸다.</p>
         <div class="crew">
           <div class="ct">Crew · 9명</div>
           <div class="cl"><b>성기연</b> <span class="ld">LEAD</span> <span class="sep">·</span> 김대원 <span class="sep">·</span> 김재면 <span class="sep">·</span> 김정효 <span class="sep">·</span> 김주현 <span class="sep">·</span> 이의재 <span class="sep">·</span> 목승훈 <span class="sep">·</span> 전성현 <span class="sep">·</span> 최강호</div>
@@ -327,9 +346,9 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="route" tabindex="-1" aria-labelledby="route-label">
   <div class="wrap">
-    <div class="lbl">Route · 경로</div>
+    <div class="lbl" id="route-label">Route · 경로</div>
     <h2>삼봉산에서 삼도봉을 지나 우두령으로</h2>
     <p class="note">빼재에서 소사고개로 내려섰다가 초점산·대덕산으로 올라, 덕산재·부항령을 거쳐 삼도봉을 넘어 우두령까지. GPX 실측 트랙.</p>
     <div class="cvbox"><canvas id="map-canvas"></canvas><div class="cvtag">N &uarr; · 39.2 KM</div></div>
@@ -342,18 +361,18 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="profile" tabindex="-1" aria-labelledby="profile-label">
   <div class="wrap">
-    <div class="lbl">Profile · 고도</div>
+    <div class="lbl" id="profile-label">Profile · 고도</div>
     <p class="secnote">GPX 실측 · 누적상승 ▲4,018m · 최고점 대덕산 1,296m</p>
     <div class="profbox"><canvas id="prof-canvas"></canvas></div>
     <p class="secnote" style="letter-spacing:.02em;">좁은 화면에선 좌우로 밀어 보세요 — 커서를 올리면 위치별 고도를 읽습니다.</p>
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="timetable" tabindex="-1" aria-labelledby="timetable-label">
   <div class="wrap">
-    <div class="lbl">The Day · 운행 기록</div>
+    <div class="lbl" id="timetable-label">The Day · 운행 기록</div>
     <h2>03:36 빼재 → 18:43 우두령</h2>
     <p class="note">검정은 계획 시각, 초록은 COROS 실측 통과시각. 누적거리와 누적상승은 계획 GPX 기준. 예정 피니시보다 1시간 09분 늦게 도착했다.</p>
     <div class="tt-wrap">
@@ -378,11 +397,11 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="supply" tabindex="-1" aria-labelledby="supply-label">
   <div class="wrap">
-    <div class="lbl">Supply · 보급</div>
+    <div class="lbl" id="supply-label">Supply · 보급</div>
     <h2>차량 보급은 부항령 한 번뿐</h2>
-    <p class="note">대피소·매점이 전무한 구간. 급수는 얼음폭포·산삼약수터 두 곳의 자연 수원, 보급은 부항령 차량 한 번으로 끝난다.</p>
+    <p class="note">대피소와 매점이 없는 구간이다. 얼음폭포와 산삼약수터에서 물을 구할 수 있고, 차량 보급은 부항령에서 한 번 한다.</p>
     <div class="sgrid">
       <div>
         <div class="srow"><span class="w">출발</span><span class="d">개인 물 1.5~2L 지참 · 조식 개인 준비 <small>탑선슈퍼는 05:02 통과라 영업 전</small></span></div>
@@ -408,11 +427,11 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="story" tabindex="-1" aria-labelledby="story-label">
   <div class="wrap">
-    <div class="lbl">The Story · 미디어</div>
-    <h2>각자의 시선으로 남기는 4회차</h2>
-    <p class="note">운행 중 촬영 장비와 담당. 안전과 대열 유지를 우선하고, 촬영을 위해 단독으로 이탈하지 않는다.</p>
+    <div class="lbl" id="story-label">The Story · 미디어</div>
+    <h2>4회차 촬영 담당</h2>
+    <p class="note">촬영할 때도 안전과 대열 유지를 우선한다. 촬영을 위해 대열에서 혼자 이탈하지 않는다.</p>
     <div class="sgrid">
       <div>
         <div class="srow"><span class="w">GOPRO 1</span><span class="d">성기연</span></div>
@@ -426,10 +445,10 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk">
+<section class="blk" id="notes" tabindex="-1" aria-labelledby="notes-label">
   <div class="wrap">
-    <div class="lbl">Notes · 회고</div>
-    <h2>날씨와 보급이 바꾼 하루, 수풀과 안전이 남긴 숙제</h2>
+    <div class="lbl" id="notes-label">Notes · 회고</div>
+    <h2>수풀과 미끄러운 길, 부항령에서 쉰 시간</h2>
     <p class="secnote">4회차를 다녀온 대원 8명이 남긴 회고.</p>
     <div class="notes">
       <div class="ntheme"><h4>날씨 · 체온</h4><ul>
@@ -469,9 +488,9 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
-<section class="blk blk-last" id="kit-checklist">
+<section class="blk blk-last" id="kit-checklist" tabindex="-1" aria-labelledby="kit-checklist-label">
   <div class="wrap">
-    <div class="lbl">Kit Checklist · 장비</div>
+    <div class="lbl" id="kit-checklist-label">Kit Checklist · 장비</div>
     <h2>출발 전, 하나씩 확인</h2>
     <p class="kitnote">체크 상태는 이 기기와 브라우저에 저장됩니다.</p>
     <div class="kitgrid">
@@ -517,12 +536,14 @@ section{position:relative;z-index:2;}
   </div>
 </section>
 
+</main>
+
 <footer class="close">
   <div class="wrap">
-    <div class="pn">
-      <a href="../vol3/">← VOL.3 무룡고개 → 빼재</a>
+    <nav class="pn" aria-label="이전·다음 회차">
+      <a rel="prev" href="../vol3/">← VOL.3 무룡고개 → 빼재</a>
       <span>VOL.5 우두령 → 큰재 — 준비 중</span>
-    </div>
+    </nav>
     <div class="meta">Thunderbird Running Club · FJTS VOL.4 · 2026.09.19 · 빼재 → 우두령 · COROS 44.1KM ▲3,885M · 15:06</div>
   </div>
 </footer>
