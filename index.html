@@ -73,21 +73,13 @@ h1,h2{margin:0;color:var(--ink);font-weight:700;line-height:1.12;letter-spacing:
 .stage-menu .stage-menu-next{color:var(--planned);}
 
 main,footer{position:relative;z-index:2;}
-.hero{padding-block:clamp(48px,8vw,112px);}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,5vw,64px);}
-.hero h1{margin-top:16px;font-size:clamp(40px,4.7vw,54px);line-height:1.03;letter-spacing:-.04em;}
-.hero-title-line{display:block;}
-.hero-title-part{white-space:nowrap;}
-.hero .kicker,.lbl{font:400 13px/1.4 var(--font-mono);letter-spacing:.04em;color:var(--deep);}
-.hero .lede{max-width:32ch;margin:20px 0 0;font-size:clamp(17px,1.8vw,20px);color:var(--mute);}
-.hero-link{display:inline-flex;align-items:center;gap:16px;min-height:44px;margin-top:24px;
-  padding:8px 16px;background:var(--deep);color:var(--cream);text-decoration:none;font-weight:700;font-size:15px;}
-.hero-link:hover{background:var(--ink);}
-.hero-photo{margin:0;}
-.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:55% center;}
-.hero-photo figcaption{margin-top:8px;color:var(--label);font:400 12px/1.5 var(--font-mono);}
-.hero-photo a{text-underline-offset:3px;}
-.hero-photo a:hover{color:var(--deep);}
+.hero{min-height:calc(100vh - var(--mast-height));min-height:calc(100svh - var(--mast-height));
+  display:grid;place-items:center;padding:48px var(--page-inset);text-align:center;}
+.hero .kicker{font:400 13px/1.4 var(--font-mono);letter-spacing:.24em;text-transform:uppercase;color:var(--deep);}
+.hero h1{margin:22px 0 0;font-weight:800;font-size:clamp(28px,6vw,60px);line-height:1.12;}
+.hero h1 .dot{color:var(--sprout);}
+.hero .lede{margin:22px 0 0;font-size:clamp(16px,1.9vw,19px);line-height:1.8;color:var(--mute);}
+.lbl{font:400 13px/1.4 var(--font-mono);letter-spacing:.04em;color:var(--deep);}
 
 .blk{padding-block:72px;border-top:1px solid var(--hair);}
 .blk h2{max-width:25ch;margin-top:12px;font-size:clamp(28px,4vw,40px);}
@@ -187,10 +179,6 @@ a.srow:hover .go,a.srow:focus-visible .go{text-decoration:underline;text-underli
 @media(max-width:760px){
   :root{--page-inset:20px;--mast-height:56px;}
   body{font-size:17px;}
-  .hero{padding-block:40px;}
-  .hero-grid{grid-template-columns:1fr;gap:24px;}
-  .hero h1{font-size:clamp(36px,8.3vw,60px);}
-  .hero-photo img{aspect-ratio:3/2;}
   .blk,.close{padding-block:48px;}
   .stagegrid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px;}
   .mapblock{width:100%;max-width:400px;margin-inline:auto;}
@@ -278,17 +266,10 @@ a.srow:hover .go,a.srow:focus-visible .go{text-decoration:underline;text-underli
 
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="kicker" lang="en">From Jiri To Seorak</div>
-      <h1 lang="en"><span class="hero-title-line">The Thunderbird</span> <span class="hero-title-line"><span class="hero-title-part">Way 2,</span> Ridges.</span></h1>
-      <p class="lede">백두대간 700km. 지리산에서 설악산까지,<br>14번의 밤과 낮.</p>
-      <a class="hero-link" href="vol6/">6회차 운행 기록 <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="hero-photo">
-      <img src="assets/journal/j22.jpg" width="900" height="600" fetchpriority="high" alt="6회차 야간 산행 중 헤드랜턴을 켜고 행동식을 먹는 대원">
-      <figcaption><a href="vol6/#story">6회차 · 큰재 → 갈령 · 사진과 영상</a></figcaption>
-    </figure>
+  <div>
+    <div class="kicker" lang="en">From Jiri To Seorak</div>
+    <h1 lang="en">The Thunderbird Way 2,<br>Ridges<span class="dot">.</span></h1>
+    <p class="lede">백두대간 700km. 지리산에서 설악산까지,<br>14번의 밤과 낮.</p>
   </div>
 </section>
 
